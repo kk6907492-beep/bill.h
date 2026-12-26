@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Shop Billing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div><h1>Mobile Shop Billing</h1><p>Create and save customer invoices</p></div>
+      <span class="tag">Billing System</span>
+    </header>
+
+    <form id="billForm">
+      <section class="panel">
+        <h2>Customer details</h2>
+        <div class="grid">
+          <label>Customer name *
+            <input id="customerName" required placeholder="Enter customer name">
+          </label>
+          <label>Phone number *
+            <input id="phone" required type="tel" inputmode="tel" placeholder="10-digit phone number">
+          </label>
+          <label class="wide">Address
+            <textarea id="address" rows="2" placeholder="Customer address"></textarea>
+          </label>
+          <label>Customer GST number (optional)
+            <input id="customerGstin" placeholder="e.g. 33ABCDE1234F1Z5">
+          </label>
+          <label>Invoice date *
+            <input id="invoiceDate" type="date" required>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><h2>Products / accessories</h2>
+          <button type="button" class="secondary" id="addItem">+ Add item</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product name</th><th>Qty</th><th>Price (₹)</th><th>GST %</th><th>Amount</th><th></th></tr></thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Enter the GST rate applicable to each product. Use 0 if GST is not being charged.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Bill summary</h2>
+        <div class="summary">
+          <label>Discount (₹)
+            <input id="discount" type="number" min="0" step="0.01" value="0">
+          </label>
+          <div class="totals">
+            <div><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+            <div><span>GST total</span><strong id="taxTotal">₹0.00</strong></div>
+            <div><span>Discount</span><strong id="discountView">− ₹0.00</strong></div>
+            <div class="grand"><span>Grand total</span><strong id="grandTotal">₹0.00</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" id="saveBtn">Save invoice</button>
+        <button type="button" class="secondary" id="printBtn">Print bill</button>
+        <button type="reset" class="light" id="resetBtn">Clear form</button>
+      </div>
+      <p id="message" role="status"></p>
+    </form>
+
+    <section class="panel">
+      <h2>Recent saved invoices</h2>
+      <button type="button" class="secondary small" id="refreshInvoices">Refresh list</button>
+      <div class="table-wrap">
+        <table><thead><tr><th>Invoice</th><th>Customer</th><th>Phone</th><th>Date</th><th>Total</th></tr></thead>
+          <tbody id="invoiceList"><tr><td colspan="5">No invoices loaded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Keep your invoice records safe and back up the billing.db database file.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
