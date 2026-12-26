@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create and print mobile phone and accessory invoices."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>PhoneDesk — Billing</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PhoneDesk home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>Phone<span class="brand-light">Desk</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Billing workspace</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">SALES &amp; INVOICING</p>
+          <h1>Create an invoice</h1>
+          <p class="subtitle">Build a clear, tax-ready bill for your customer.</p>
+        </div>
+        <div class="invoice-number">
+          <span>INVOICE</span>
+          <strong id="invoice-number">—</strong>
+        </div>
+      </section>
+
+      <form id="invoice-form">
+        <section class="panel customer-panel" aria-labelledby="customer-heading">
+          <div class="section-heading">
+            <div class="section-icon" aria-hidden="true">01</div>
+            <div>
+              <h2 id="customer-heading">Customer details</h2>
+              <p>Who is this invoice for?</p>
+            </div>
+          </div>
+          <div class="field-grid customer-grid">
+            <label class="field">
+              <span>Customer name <span class="required">*</span></span>
+              <input id="customer-name" name="customerName" autocomplete="name" placeholder="e.g. Aarav Mehta" required />
+            </label>
+            <label class="field">
+              <span>Phone number <span class="required">*</span></span>
+              <input id="customer-phone" name="customerPhone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required />
+            </label>
+            <label class="field field-wide">
+              <span>Address</span>
+              <textarea id="customer-address" name="customerAddress" rows="2" autocomplete="street-address" placeholder="Street, area, city, PIN code"></textarea>
+            </label>
+            <label class="field">
+              <span>Customer GSTIN <span class="optional">OPTIONAL</span></span>
+              <input id="customer-gstin" name="customerGstin" placeholder="15-character GSTIN" maxlength="15" />
+            </label>
+            <label class="field">
+              <span>Invoice date <span class="required">*</span></span>
+              <input id="invoice-date" name="invoiceDate" type="date" required />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel items-panel" aria-labelledby="items-heading">
+          <div class="section-heading section-heading-row">
+            <div class="section-heading-copy">
+              <div class="section-icon" aria-hidden="true">02</div>
+              <div>
+                <h2 id="items-heading">Items &amp; services</h2>
+                <p>Add mobile phones, accessories, or services.</p>
+              </div>
+            </div>
+            <button class="button button-secondary add-item" id="add-item" type="button">
+              <span aria-hidden="true">+</span> Add item
+            </button>
+          </div>
+          <div class="items-table-wrap">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th scope="col">ITEM DESCRIPTION</th>
+                  <th scope="col" class="number-col">UNIT PRICE (₹)</th>
+                  <th scope="col" class="number-col">QTY</th>
+                  <th scope="col" class="number-col">GST %</th>
+                  <th scope="col" class="number-col">AMOUNT (₹)</th>
+                  <th scope="col" aria-label="Remove item"></th>
+                </tr>
+              </thead>
+              <tbody id="items-list"></tbody>
+            </table>
+          </div>
+          <div class="table-footnote"><span class="info-icon" aria-hidden="true">i</span> GST is calculated per item after discount. Set the applicable rate for each product.</div>
+        </section>
+
+        <section class="bottom-grid">
+          <div class="panel notes-panel">
+            <div class="section-heading">
+              <div class="section-icon" aria-hidden="true">03</div>
+              <div>
+                <h2>Notes <span class="optional">OPTIONAL</span></h2>
+                <p>Add a thank-you message or payment note.</p>
+              </div>
+            </div>
+            <label class="field notes-field">
+              <textarea id="invoice-notes" name="notes" rows="4" aria-label="Invoice notes" placeholder="Thank you for shopping with us!"></textarea>
+            </label>
+          </div>
+
+          <aside class="panel totals-panel" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">Invoice summary</h2>
+            <div class="total-line"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+            <div class="discount-row">
+              <label for="discount">Discount</label>
+              <div class="discount-input">
+                <input id="discount" name="discount" type="number" min="0" step="0.01" value="0" inputmode="decimal" aria-label="Discount amount in rupees" />
+                <span>₹</span>
+              </div>
+            </div>
+            <div class="total-line"><span>GST</span><strong id="gst-total">₹0.00</strong></div>
+            <div class="grand-total">
+              <span>Total due</span>
+              <strong id="grand-total">₹0.00</strong>
+            </div>
+            <button class="button button-primary print-button" type="submit">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M6 6V3h8v3M6 14H4a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2m-8-3h8v6H6v-6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="14.5" cy="8.8" r=".8" fill="currentColor" />
+              </svg>
+              Save &amp; print invoice
+            </button>
+            <p class="print-hint">Review the invoice, then choose your printer or save as PDF.</p>
+          </aside>
+        </section>
+      </form>
+      <footer class="page-footer">PhoneDesk Billing <span>·</span> Simple sales, sorted.</footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
