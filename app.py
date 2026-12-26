@@ -48,6 +48,11 @@ def init_db():
 
 @app.get("/")
 def home():
+    return send_from_directory("static", "home.html")
+
+
+@app.get("/billing")
+def billing_page():
     return send_from_directory("static", "index.html")
 
 

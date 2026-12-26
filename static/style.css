@@ -14,9 +14,9 @@ input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:7px;padd
 input:focus,textarea:focus,select:focus{outline:2px solid #bfdbfe;border-color:#3b82f6}
 .wide{grid-column:1/-1}
 .section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.button-group{display:flex;gap:8px;flex-wrap:wrap}
+.button-group,.page-nav{display:flex;gap:8px;flex-wrap:wrap}
 button{border:0;border-radius:7px;padding:11px 16px;background:#2563eb;color:white;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(.95)}
+button:hover,.home-link:hover{filter:brightness(.95)}
 .secondary{background:#e0e7ff;color:#1e40af}
 .light{background:#e5e7eb;color:#374151}
 .small{padding:8px 12px;margin-bottom:12px}
@@ -34,6 +34,11 @@ td .product-name{min-width:140px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 #message,#stockMessage{min-height:20px;margin:10px 0}
 .success{color:#15803d!important}.error{color:#b91c1c!important}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.home-card{margin:0}
+.home-card p{line-height:1.6;margin-bottom:18px}
+.home-link{display:inline-block;border-radius:7px;padding:11px 16px;background:#2563eb;color:white;font-weight:700;text-decoration:none}
+.secondary-link{background:#e0e7ff;color:#1e40af}
 footer{text-align:center;font-size:12px;color:#64748b;padding:18px}
 @media(max-width:650px){body{padding:14px 9px}.top{align-items:flex-start}h1{font-size:23px}.grid,.summary{grid-template-columns:1fr}.panel{padding:15px}.wide{grid-column:auto}}
 @media print{body{background:white;padding:0}.container{max-width:none}.panel{box-shadow:none;break-inside:avoid}.actions,#refreshInvoices,footer,.top .tag,.billing-page .container>section.panel:last-of-type{display:none!important}.top{margin-bottom:10px}}

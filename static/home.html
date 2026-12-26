@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Mobile Shop Billing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div><h1>Mobile Shop Billing</h1><p>Welcome to your shop dashboard</p></div>
+      <span class="tag">Billing System</span>
+    </header>
+
+    <section class="panel">
+      <h2>What would you like to do?</h2>
+      <div class="home-grid">
+        <article class="panel home-card">
+          <h2>Create an invoice</h2>
+          <p>Enter customer details, add products, select phone IMEIs from stock, and print or save the bill.</p>
+          <a class="home-link" href="/billing">Open billing</a>
+        </article>
+        <article class="panel home-card">
+          <h2>Manage phone stock</h2>
+          <p>Add phones by model and unique IMEI, see which devices are in stock, and track phones already sold.</p>
+          <a class="home-link secondary-link" href="/stock">Open phone stock</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>Choose a section to get started. Your invoices and stock are saved in the local SQLite database.</footer>
+  </main>
+</body>
+</html>

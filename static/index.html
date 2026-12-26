@@ -10,28 +10,18 @@
   <main class="container">
     <header class="top">
       <div><h1>Mobile Shop Billing</h1><p>Create and save customer invoices</p></div>
-      <a class="tag" href="/stock">Manage phone stock</a>
+      <nav class="page-nav"><a class="tag" href="/">Home</a><a class="tag" href="/stock">Manage phone stock</a></nav>
     </header>
 
     <form id="billForm">
       <section class="panel">
         <h2>Customer details</h2>
         <div class="grid">
-          <label>Customer name *
-            <input id="customerName" required placeholder="Enter customer name">
-          </label>
-          <label>Phone number *
-            <input id="phone" required type="tel" inputmode="tel" placeholder="10-digit phone number">
-          </label>
-          <label class="wide">Address
-            <textarea id="address" rows="2" placeholder="Customer address"></textarea>
-          </label>
-          <label>Customer GST number (optional)
-            <input id="customerGstin" placeholder="e.g. 33ABCDE1234F1Z5">
-          </label>
-          <label>Invoice date *
-            <input id="invoiceDate" type="date" required>
-          </label>
+          <label>Customer name *<input id="customerName" required placeholder="Enter customer name"></label>
+          <label>Phone number *<input id="phone" required type="tel" inputmode="tel" placeholder="10-digit phone number"></label>
+          <label class="wide">Address<textarea id="address" rows="2" placeholder="Customer address"></textarea></label>
+          <label>Customer GST number (optional)<input id="customerGstin" placeholder="e.g. 33ABCDE1234F1Z5"></label>
+          <label>Invoice date *<input id="invoiceDate" type="date" required></label>
         </div>
       </section>
 
@@ -54,9 +44,7 @@
       <section class="panel">
         <h2>Bill summary</h2>
         <div class="summary">
-          <label>Discount (₹)
-            <input id="discount" type="number" min="0" step="0.01" value="0">
-          </label>
+          <label>Discount (₹)<input id="discount" type="number" min="0" step="0.01" value="0"></label>
           <div class="totals">
             <div><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
             <div><span>GST total</span><strong id="taxTotal">₹0.00</strong></div>

@@ -10,25 +10,17 @@
   <main class="container">
     <header class="top">
       <div><h1>Phone stock</h1><p>Add each phone with its unique IMEI</p></div>
-      <a class="tag" href="/">Back to billing</a>
+      <nav class="page-nav"><a class="tag" href="/">Home</a><a class="tag" href="/billing">Back to billing</a></nav>
     </header>
 
     <section class="panel">
       <h2>Add phone to stock</h2>
       <form id="stockForm">
         <div class="grid">
-          <label>Phone model *
-            <input id="model" required placeholder="e.g. Samsung Galaxy S25">
-          </label>
-          <label>IMEI * (15 digits)
-            <input id="imei" required inputmode="numeric" pattern="[0-9]{15}" maxlength="15" placeholder="Enter the 15-digit IMEI">
-          </label>
-          <label>Selling price (₹) *
-            <input id="price" required type="number" min="0" step="0.01" value="0">
-          </label>
-          <label>GST % *
-            <input id="gst" required type="number" min="0" max="100" step="0.01" value="0">
-          </label>
+          <label>Phone model *<input id="model" required placeholder="e.g. Samsung Galaxy S25"></label>
+          <label>IMEI * (15 digits)<input id="imei" required inputmode="numeric" pattern="[0-9]{15}" maxlength="15" placeholder="Enter the 15-digit IMEI"></label>
+          <label>Selling price (₹) *<input id="price" required type="number" min="0" step="0.01" value="0"></label>
+          <label>GST % *<input id="gst" required type="number" min="0" max="100" step="0.01" value="0"></label>
         </div>
         <div class="actions"><button type="submit">Add to stock</button></div>
         <p id="stockMessage" role="status"></p>
