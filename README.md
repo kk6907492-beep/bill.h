@@ -18,7 +18,7 @@ A mobile phone and accessories billing website built with HTML, CSS, JavaScript,
 2. Open a terminal in this project folder.
 3. (Optional) Create and activate a virtual environment: `python3 -m venv .venv` and `source .venv/bin/activate` (Windows: `py -m venv .venv` and `.venv\\Scripts\\activate`).
 4. Install dependencies: `pip install -r requirements.txt`.
-5. Start the Flask server: `python app.py`.
+5. Start the Flask server: `python server.py`.
 6. Open http://127.0.0.1:5000 for the home page.
 
 Routes: `/` home, `/billing` invoice entry, `/stock` phone inventory. The `billing.db` database is created automatically when the server starts. Existing databases receive the phone-stock table automatically. The built-in Flask server is intended for local development; use a production WSGI server when deploying publicly.
