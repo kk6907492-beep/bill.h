@@ -6,6 +6,8 @@ A simple mobile phone and accessories billing website built with HTML, CSS, Java
 - Customer name, phone number, address, and optional GSTIN
 - Invoice date and multiple products/accessories
 - Quantity, unit price, and GST rate per item
+- Separate phone-stock page to record each phone with its unique 15-digit IMEI
+- Select an in-stock phone IMEI on an invoice; saving the invoice marks that phone sold
 - Bill-level discount and automatic totals
 - Save invoices to SQLite and view recent invoices
 - Print bills from the browser
@@ -16,9 +18,9 @@ A simple mobile phone and accessories billing website built with HTML, CSS, Java
 3. (Optional) Create and activate a virtual environment: `python3 -m venv .venv` and `source .venv/bin/activate` (Windows: `py -m venv .venv` and `.venv\\Scripts\\activate`).
 4. Install dependencies: `pip install -r requirements.txt`.
 5. Start the server: `python app.py`.
-6. Open http://127.0.0.1:5000 in your browser.
+6. Open http://127.0.0.1:5000 in your browser. Use **Manage phone stock** to add phones.
 
-The `billing.db` database is created automatically when the server starts.
+The `billing.db` database is created automatically when the server starts. Existing databases receive the phone-stock table automatically.
 
 ## Important
 This starter app is not certified GST accounting software. Confirm tax rates, invoice numbering, place-of-supply rules, HSN/SAC, CGST/SGST/IGST treatment, and statutory invoice fields with an accountant before using it for official invoices. It currently calculates a simple GST percentage per line and does not split CGST/SGST/IGST.

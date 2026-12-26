@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Stock | Mobile Shop Billing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div><h1>Phone stock</h1><p>Add each phone with its unique IMEI</p></div>
+      <a class="tag" href="/">Back to billing</a>
+    </header>
+
+    <section class="panel">
+      <h2>Add phone to stock</h2>
+      <form id="stockForm">
+        <div class="grid">
+          <label>Phone model *
+            <input id="model" required placeholder="e.g. Samsung Galaxy S25">
+          </label>
+          <label>IMEI * (15 digits)
+            <input id="imei" required inputmode="numeric" pattern="[0-9]{15}" maxlength="15" placeholder="Enter the 15-digit IMEI">
+          </label>
+          <label>Selling price (₹) *
+            <input id="price" required type="number" min="0" step="0.01" value="0">
+          </label>
+          <label>GST % *
+            <input id="gst" required type="number" min="0" max="100" step="0.01" value="0">
+          </label>
+        </div>
+        <div class="actions"><button type="submit">Add to stock</button></div>
+        <p id="stockMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Phone inventory</h2>
+        <button type="button" class="secondary small" id="refreshStock">Refresh list</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>IMEI</th><th>Price (₹)</th><th>GST %</th><th>Status</th><th>Invoice</th></tr></thead>
+          <tbody id="stockList"><tr><td colspan="6">Loading stock...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="stock.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   <main class="container">
     <header class="top">
       <div><h1>Mobile Shop Billing</h1><p>Create and save customer invoices</p></div>
-      <span class="tag">Billing System</span>
+      <a class="tag" href="/stock">Manage phone stock</a>
     </header>
 
     <form id="billForm">
@@ -37,14 +37,18 @@
 
       <section class="panel">
         <div class="section-heading"><h2>Products / accessories</h2>
-          <button type="button" class="secondary" id="addItem">+ Add item</button></div>
+          <div class="button-group">
+            <button type="button" class="secondary" id="addItem">+ Add item</button>
+            <button type="button" id="addPhone">+ Add phone (IMEI)</button>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Product name</th><th>Qty</th><th>Price (₹)</th><th>GST %</th><th>Amount</th><th></th></tr></thead>
+            <thead><tr><th>Product name</th><th>Type</th><th>Qty</th><th>Price (₹)</th><th>GST %</th><th>IMEI</th><th>Amount</th><th></th></tr></thead>
             <tbody id="itemsBody"></tbody>
           </table>
         </div>
-        <p class="hint">Enter the GST rate applicable to each product. Use 0 if GST is not being charged.</p>
+        <p class="hint">Choose Phone to select its IMEI from stock. Phone stock is managed on the separate stock page.</p>
       </section>
 
       <section class="panel">
